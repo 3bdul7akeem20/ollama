@@ -70,6 +70,15 @@ func TestGetExistingName(t *testing.T) {
 	}
 }
 
+func TestEmbedRejectsNegativeDimensions(t *testing.T) {
+	t.Setenv("OLLAMA_MODELS", t.TempDir())
+	s := &Server{}
+	w := createRequest(t, s.EmbedHandler, api.EmbedRequest{Model: "missing-model", Input: "hi", Dimensions: -1})
+	if w.Code != http.StatusBadRequest || w.Body.String() != `{"error":"dimensions must be non-negative"}` {
+		t.Fatalf("unexpected response: %d %s", w.Code, w.Body)
+	}
+}
+
 func TestInferenceMissingModelResponses(t *testing.T) {
 	t.Setenv("OLLAMA_MODELS", t.TempDir())
 	gin.SetMode(gin.TestMode)
