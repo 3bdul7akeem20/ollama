@@ -109,7 +109,8 @@ Additional prerequisites:
     - [CUDA SDK](https://developer.nvidia.com/cuda-downloads)
 - (Optional) Vulkan GPU support
     - [Vulkan SDK](https://vulkan.lunarg.com/sdk/home) - useful for AMD/Intel GPUs
-    - Or install via package manager: `sudo apt install vulkan-sdk` (Ubuntu/Debian) or `sudo dnf install vulkan-sdk` (Fedora/CentOS)
+    - On Ubuntu, follow [LunarG's package repository instructions](https://packages.lunarg.com/) for your Ubuntu release. After adding the repository, run `sudo apt update` and `sudo apt install vulkan-sdk`.
+    - On other Linux distributions, use the Linux SDK tarball linked above if your package manager does not provide the SDK.
 - (Optional) MLX engine support
     - [CUDA 13+ SDK](https://developer.nvidia.com/cuda-downloads)
     - [cuDNN 9+](https://developer.nvidia.com/cudnn)
